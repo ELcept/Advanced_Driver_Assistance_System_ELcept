@@ -1,5 +1,6 @@
 #include "ExecutorImpl.hpp"
 #include <new>
+#include <memory>
 
 namespace adas
 {
@@ -18,12 +19,13 @@ namespace adas
     void ExecutorImpl::Execute(const std::string &commands) noexcept
     {
 
-        for (const char &command : commands)
+        for (const auto command : commands)
         {
 
             if (command == 'M')
             {
-                Move();
+                std::unique_ptr<MoveCommand> cmder = std::make_unique<MoveCommand>();
+                cmder->DoOperate(*this);
             }
 
             if (command == 'L')
