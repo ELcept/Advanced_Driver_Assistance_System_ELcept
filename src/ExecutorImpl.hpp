@@ -5,7 +5,7 @@
 namespace adas
 {
 
-    class ExecutorImpl : public Executor
+    class ExecutorImpl final : public Executor
     {
     public:
         explicit ExecutorImpl(const Pose &pose) noexcept;
@@ -28,5 +28,6 @@ namespace adas
 
     private:
         void Move(void) noexcept;
+        void TurnLeft(void) noexcept;
     };
 }

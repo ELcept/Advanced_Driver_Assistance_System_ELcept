@@ -28,14 +28,7 @@ namespace adas
 
             if (command == 'L')
             {
-                if (pose.heading == 'N')
-                    pose.heading = 'W';
-                else if (pose.heading == 'W')
-                    pose.heading = 'S';
-                else if (pose.heading == 'S')
-                    pose.heading = 'E';
-                else if (pose.heading == 'E')
-                    pose.heading = 'N';
+                TurnLeft();
             }
 
             if (command == 'R')
@@ -61,5 +54,16 @@ namespace adas
             pose.x += 1;
         else if (pose.heading == 'W')
             pose.x -= 1;
+    }
+    void ExecutorImpl::TurnLeft() noexcept
+    {
+        if (pose.heading == 'N')
+            pose.heading = 'W';
+        else if (pose.heading == 'W')
+            pose.heading = 'S';
+        else if (pose.heading == 'S')
+            pose.heading = 'E';
+        else if (pose.heading == 'E')
+            pose.heading = 'N';
     }
 }
