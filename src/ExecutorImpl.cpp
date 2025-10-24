@@ -17,8 +17,7 @@ namespace adas
 
     void ExecutorImpl::Execute(const std::string &commands) noexcept
     {
-        // Implementation of command execution logic goes here.
-        // For now, it's just a placeholder.
+
         for (const char &command : commands)
         {
             switch (command)
@@ -32,6 +31,16 @@ namespace adas
                     pose.x += 1;
                 else if (pose.heading == 'W')
                     pose.x -= 1;
+                break;
+            case 'L':
+                if (pose.heading == 'N')
+                    pose.heading = 'W';
+                else if (pose.heading == 'W')
+                    pose.heading = 'S';
+                else if (pose.heading == 'S')
+                    pose.heading = 'E';
+                else if (pose.heading == 'E')
+                    pose.heading = 'N';
                 break;
             }
         }
