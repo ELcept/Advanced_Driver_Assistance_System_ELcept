@@ -31,7 +31,7 @@ namespace adas
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
 
-    private:
+    /*private:
         class MoveCommand final
         {
         public:
@@ -55,6 +55,33 @@ namespace adas
             {
                 executor.TurnRight();
             }
+        };*/
+    private:
+        class ICommand{
+        public:
+            virtual ~ICommand() = default;
+            virtual void DoOperate(ExecutorImpl& ExecutorImpl) const noexcept = 0;
         };
+        class MoveCommand final : public ICommand{
+        public:
+            void DoOperate(ExecutorImpl &executor) const noexcept override
+            {
+                executor.Move();
+            }
+        };
+        class TurnLeftCommand final : public ICommand{
+        public:
+            void DoOperate(ExecutorImpl &executor) const noexcept override
+            {
+                executor.TurnLeft();
+            }
+        };
+        class TurnRightCommand final : public ICommand{
+        public:
+            void DoOperate(ExecutorImpl &executor) const noexcept override
+            {
+                executor.TurnRight();
+            }
+        };    
     };
 }

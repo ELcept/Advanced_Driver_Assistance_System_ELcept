@@ -22,24 +22,23 @@ namespace adas
         for (const auto command : commands)
         {
 
-            if (command == 'M')
-            {
-                std::unique_ptr<MoveCommand> cmder = std::make_unique<MoveCommand>();
-                cmder->DoOperate(*this);
+            std::unique_ptr<ICommand> cmder;
+
+            if(command == 'M'){
+                cmder = std::make_unique<MoveCommand>();
+            }else if(command == 'L'){
+                cmder = std::make_unique<TurnLeftCommand>();
+            }else if(command == 'R'){
+                cmder = std::make_unique<TurnRightCommand>();
             }
 
-            if (command == 'L')
-            {
-                std::unique_ptr<TurnLeftCommand> cmder = std::make_unique<TurnLeftCommand>();
-                cmder->DoOperate(*this);
-            }
 
-            if (command == 'R')
-            {
-                std::unique_ptr<TurnRightCommand> cmder = std::make_unique<TurnRightCommand>();
+            if(cmder){
                 cmder->DoOperate(*this);
             }
         }
+
+        
     }
     void ExecutorImpl::Move() noexcept
     {
