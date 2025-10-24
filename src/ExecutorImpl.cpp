@@ -36,7 +36,8 @@ namespace adas
 
             if (command == 'R')
             {
-                TurnRight();
+                std::unique_ptr<TurnRightCommand> cmder = std::make_unique<TurnRightCommand>();
+                cmder->DoOperate(*this);
             }
         }
     }
