@@ -30,7 +30,8 @@ namespace adas
 
             if (command == 'L')
             {
-                TurnLeft();
+                std::unique_ptr<TurnLeftCommand> cmder = std::make_unique<TurnLeftCommand>();
+                cmder->DoOperate(*this);
             }
 
             if (command == 'R')
