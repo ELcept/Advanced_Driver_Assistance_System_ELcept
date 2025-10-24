@@ -23,5 +23,10 @@ namespace adas
 
     private:
         Pose pose;
+
+        bool isFast; // 是否处于加速状态
+
+    private:
+        void Move(void) noexcept;
     };
 }

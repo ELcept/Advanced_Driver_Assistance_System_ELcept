@@ -3,7 +3,7 @@
 
 namespace adas
 {
-    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept : pose(pose) {}
+    ExecutorImpl::ExecutorImpl(const Pose &pose) noexcept : pose(pose), isFast(false) {}
 
     Pose ExecutorImpl::Query(void) const noexcept
     {
@@ -20,19 +20,14 @@ namespace adas
 
         for (const char &command : commands)
         {
-            switch (command)
+
+            if (command == 'M')
             {
-            case 'M':
-                if (pose.heading == 'N')
-                    pose.y += 1;
-                else if (pose.heading == 'S')
-                    pose.y -= 1;
-                else if (pose.heading == 'E')
-                    pose.x += 1;
-                else if (pose.heading == 'W')
-                    pose.x -= 1;
-                break;
-            case 'L':
+                Move();
+            }
+
+            if (command == 'L')
+            {
                 if (pose.heading == 'N')
                     pose.heading = 'W';
                 else if (pose.heading == 'W')
@@ -41,8 +36,10 @@ namespace adas
                     pose.heading = 'E';
                 else if (pose.heading == 'E')
                     pose.heading = 'N';
-                break;
-            case 'R':
+            }
+
+            if (command == 'R')
+            {
                 if (pose.heading == 'N')
                     pose.heading = 'E';
                 else if (pose.heading == 'E')
@@ -51,8 +48,18 @@ namespace adas
                     pose.heading = 'W';
                 else if (pose.heading == 'W')
                     pose.heading = 'N';
-                break;
             }
         }
+    }
+    void ExecutorImpl::Move() noexcept
+    {
+        if (pose.heading == 'N')
+            pose.y += 1;
+        else if (pose.heading == 'S')
+            pose.y -= 1;
+        else if (pose.heading == 'E')
+            pose.x += 1;
+        else if (pose.heading == 'W')
+            pose.x -= 1;
     }
 }
