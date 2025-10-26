@@ -26,7 +26,7 @@ namespace adas
 
         bool isFast; // 是否处于加速状态
 
-    private:
+    public:
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
