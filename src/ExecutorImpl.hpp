@@ -1,5 +1,6 @@
 #pragma once
 #include "Executor.hpp"
+#include "PoseHandler.hpp"
 #include <string>
 
 namespace adas
@@ -22,92 +23,7 @@ namespace adas
         void Execute(const std::string &commands) noexcept override;
 
     private:
-        Pose pose;
-
-        bool isFast; // 是否处于加速状态
-
-    public:
-        void Move(void) noexcept;
-        void TurnLeft(void) noexcept;
-        void TurnRight(void) noexcept;
-        void Fast(void) noexcept;
-
-        bool IsFast(void) const noexcept;
-
-    /*private:
-        class MoveCommand final
-        {
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept
-            {
-                executor.Move();
-            }
-        };
-        class TurnLeftCommand final
-        {
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept
-            {
-                executor.TurnLeft();
-            }
-        };
-        class TurnRightCommand final
-        {
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept
-            {
-                executor.TurnRight();
-            }
-        };*/
-    private:
-        class ICommand{
-        public:
-            virtual ~ICommand() = default;
-            virtual void DoOperate(ExecutorImpl& ExecutorImpl) const noexcept = 0;
-        };
-
-        class MoveCommand final : public ICommand{
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept override
-            {
-                if(executor.IsFast()){
-                    executor.Move();
-                    executor.Move();
-                }
-                else executor.Move();
-            }
-        };
-
-        class TurnLeftCommand final : public ICommand{
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept override
-            {
-                if(executor.IsFast()){
-                    executor.Move();
-                    executor.TurnLeft();
-                }
-                else executor.TurnLeft();
-            }
-        };
-
-        class TurnRightCommand final : public ICommand{
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept override
-            {
-                if(executor.IsFast()){
-                    executor.Move();
-                    executor.TurnRight();
-                }
-                else executor.TurnRight();
-            }
-        }; 
-
-        class  FastCommand final : public ICommand{
-        public:
-            void DoOperate(ExecutorImpl &executor) const noexcept override
-            {
-                executor.Fast();
-            }
-        };
+        PoseHandler poseHandler;
     };
+        
 }
