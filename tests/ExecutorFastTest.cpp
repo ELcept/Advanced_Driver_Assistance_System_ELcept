@@ -31,7 +31,7 @@ namespace adas
         executor->Execute("FL");
 
         // then
-        const Pose target({0, 1, 'N'});
+        const Pose target({1, 0, 'N'});
         ASSERT_EQ(target, executor->Query());
     }
 
@@ -44,7 +44,7 @@ namespace adas
         executor->Execute("FR");
 
         // then
-        const Pose target({0, 1, 'S'});
+        const Pose target({1, 0, 'S'});
         ASSERT_EQ(target, executor->Query());
     }
 

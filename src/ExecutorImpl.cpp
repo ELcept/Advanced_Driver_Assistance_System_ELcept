@@ -30,6 +30,8 @@ namespace adas
                 cmder = std::make_unique<TurnLeftCommand>();
             }else if(command == 'R'){
                 cmder = std::make_unique<TurnRightCommand>();
+            }else if(command == 'F'){
+                cmder = std::make_unique<FastCommand>();
             }
 
 
@@ -72,5 +74,15 @@ namespace adas
             pose.heading = 'W';
         else if (pose.heading == 'W')
             pose.heading = 'N';
+    }
+
+    void ExecutorImpl::Fast() noexcept
+    {
+        isFast = !isFast;
+    }
+
+    bool ExecutorImpl::IsFast() const noexcept
+    {
+        return isFast;
     }
 }

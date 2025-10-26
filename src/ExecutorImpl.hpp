@@ -30,6 +30,9 @@ namespace adas
         void Move(void) noexcept;
         void TurnLeft(void) noexcept;
         void TurnRight(void) noexcept;
+        void Fast(void) noexcept;
+
+        bool IsFast(void) const noexcept;
 
     /*private:
         class MoveCommand final
@@ -62,26 +65,49 @@ namespace adas
             virtual ~ICommand() = default;
             virtual void DoOperate(ExecutorImpl& ExecutorImpl) const noexcept = 0;
         };
+
         class MoveCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl &executor) const noexcept override
             {
-                executor.Move();
+                if(executor.IsFast()){
+                    executor.Move();
+                    executor.Move();
+                }
+                else executor.Move();
             }
         };
+
         class TurnLeftCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl &executor) const noexcept override
             {
-                executor.TurnLeft();
+                if(executor.IsFast()){
+                    executor.Move();
+                    executor.TurnLeft();
+                }
+                else executor.TurnLeft();
             }
         };
+
         class TurnRightCommand final : public ICommand{
         public:
             void DoOperate(ExecutorImpl &executor) const noexcept override
             {
-                executor.TurnRight();
+                if(executor.IsFast()){
+                    executor.Move();
+                    executor.TurnRight();
+                }
+                else executor.TurnRight();
             }
-        };    
+        }; 
+
+        class  FastCommand final : public ICommand{
+        public:
+            void DoOperate(ExecutorImpl &executor) const noexcept override
+            {
+                executor.Fast();
+            }
+        };
     };
 }
