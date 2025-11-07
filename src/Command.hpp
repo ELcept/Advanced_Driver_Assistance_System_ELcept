@@ -2,18 +2,20 @@
 
 #include "PoseHandler.hpp"
 
+#include <functional>
+
 namespace adas{
-    class ICommand
+    /*class ICommand
     {
     public:
         virtual ~ICommand() = default;
         virtual void DoOperate(PoseHandler &poseHandler) const noexcept = 0;
-    };
+    };*/
 
-    class MoveCommand final : public ICommand
+    class MoveCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override
+        /*void DoOperate(PoseHandler &poseHandler) const noexcept override
         {
             if (poseHandler.IsFast())
             {
@@ -22,43 +24,55 @@ namespace adas{
             }
 
                 poseHandler.Move();
-        }
-    };
+        }*/
 
-    class TurnLeftCommand final : public ICommand
-    {
-    public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override
-        {
-            if (poseHandler.IsFast())
-            {
-                poseHandler.Move();
-
-            }
-                poseHandler.TurnLeft();
-        }
-    };
-
-    class TurnRightCommand final : public ICommand
-    {
-    public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override
+        const std::function<void(PoseHandler &)> DoOperate = [](PoseHandler& poseHandler) noexcept
         {
             if (poseHandler.IsFast())
             {
                 poseHandler.Move();
             }
 
-                poseHandler.TurnRight();
-        }
+                poseHandler.Move();
+        };
     };
 
-    class FastCommand final : public ICommand
+    class TurnLeftCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override
+        const std::function<void(PoseHandler &)> DoOperate = [](PoseHandler &poseHandler) noexcept
         {
+            if (poseHandler.IsFast())
+            {
+                poseHandler.Move();
+            }
+
+            poseHandler.TurnLeft();
+        };
+    };
+
+    class TurnRightCommand final
+    {
+    public:
+        const std::function<void(PoseHandler &)> DoOperate = [](PoseHandler &poseHandler) noexcept
+        {
+            if (poseHandler.IsFast())
+            {
+                poseHandler.Move();
+            }
+
+            poseHandler.TurnRight();
+        };
+    };
+
+    class FastCommand final
+    {
+    public:
+        const std::function<void(PoseHandler &)> DoOperate = [](PoseHandler &poseHandler) noexcept
+        {
+            
+
             poseHandler.Fast();
-        }
+        };
     };
 };
