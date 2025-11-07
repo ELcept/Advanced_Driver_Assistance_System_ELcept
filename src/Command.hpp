@@ -43,10 +43,23 @@ namespace adas{
         {
             if (poseHandler.IsFast())
             {
-                poseHandler.Move();
+                if(poseHandler.IsReverse()){
+                    poseHandler.Backward();
+                }
+                else{
+                    poseHandler.Forward();
+                }
+                
             }
 
-            poseHandler.Move();
+            if(poseHandler.IsReverse()){
+                poseHandler.Backward();
+            }
+            else{
+                poseHandler.Forward();
+            }
+
+            
         }
 
 
@@ -69,10 +82,28 @@ namespace adas{
         {
             if (poseHandler.IsFast())
             {
-                poseHandler.Move();
+                if (poseHandler.IsReverse())
+                {
+                    poseHandler.Backward();
+                    poseHandler.TurnRight();
+                }
+                else
+                {
+                    poseHandler.Forward();
+                    poseHandler.TurnLeft();
+                }
             }
-
-            poseHandler.TurnLeft();
+            else
+            {
+                if (poseHandler.IsReverse())
+                {
+                    poseHandler.TurnRight();
+                }
+                else
+                {
+                    poseHandler.TurnLeft();
+                }
+            }
         }
     };
 
@@ -92,12 +123,29 @@ namespace adas{
 
         void operator()(PoseHandler &poseHandler) const noexcept
         {
-            if (poseHandler.IsFast())
-            {
-                poseHandler.Move();
+            if(poseHandler.IsFast()){
+                if(poseHandler.IsReverse()){
+                    poseHandler.Backward();
+                    poseHandler.TurnLeft();
+                }
+                else{
+                    poseHandler.Forward();
+                    poseHandler.TurnRight();
+                }
+                
+                
+            }
+            else{
+                if(poseHandler.IsReverse()){
+                    poseHandler.TurnLeft();
+                }
+                else{
+                    poseHandler.TurnRight();
+                }
             }
 
-            poseHandler.TurnRight();
+            
+            
         }
     };
 
@@ -116,4 +164,14 @@ namespace adas{
             poseHandler.Fast();
         }
     };
-};
+
+    class ReverseCommand final
+    {
+    public:
+
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            poseHandler.Reverse();
+        }
+    };
+}
