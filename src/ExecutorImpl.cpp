@@ -24,7 +24,7 @@ namespace adas
 
             std::unordered_map<char, std::function<void(PoseHandler& PoseHandler)>> cmderMap;
             //建立操作和指令的映射关系
-            MoveCommand moveCommand;
+            /*MoveCommand moveCommand;
             cmderMap.emplace('M', moveCommand.DoOperate);
 
             TurnLeftCommand turnLeftCommand;
@@ -34,9 +34,15 @@ namespace adas
             cmderMap.emplace('R', turnRightCommand.DoOperate);
 
             FastCommand fastCommand;
-            cmderMap.emplace('F', fastCommand.DoOperate);
+            cmderMap.emplace('F', fastCommand.DoOperate);*/
 
-            for(const auto cmd : commands){
+            cmderMap.emplace('M', MoveCommand());
+            cmderMap.emplace('L', TurnLeftCommand());
+            cmderMap.emplace('R', TurnRightCommand());
+            cmderMap.emplace('F', FastCommand());
+
+            for (const auto cmd : commands)
+            {
                 const auto it = cmderMap.find(cmd);
 
                 if(it != cmderMap.end()){
