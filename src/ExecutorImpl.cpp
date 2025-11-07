@@ -21,9 +21,8 @@ namespace adas
     void ExecutorImpl::Execute(const std::string &commands) noexcept
     {
 
-
-            std::unordered_map<char, std::function<void(PoseHandler& PoseHandler)>> cmderMap;
-            //建立操作和指令的映射关系
+        std::unordered_map<char, std::function<void(PoseHandler & PoseHandler)>> cmderMap{
+            // 建立操作和指令的映射关系
             /*MoveCommand moveCommand;
             cmderMap.emplace('M', moveCommand.DoOperate);
 
@@ -36,18 +35,24 @@ namespace adas
             FastCommand fastCommand;
             cmderMap.emplace('F', fastCommand.DoOperate);*/
 
-            cmderMap.emplace('M', MoveCommand());
+            /*cmderMap.emplace('M', MoveCommand());
             cmderMap.emplace('L', TurnLeftCommand());
             cmderMap.emplace('R', TurnRightCommand());
-            cmderMap.emplace('F', FastCommand());
+            cmderMap.emplace('F', FastCommand());*/
 
-            for (const auto cmd : commands)
+            {'M', MoveCommand()},
+            {'L', TurnLeftCommand()},
+            {'R', TurnRightCommand()},
+            {'F', FastCommand()}};
+
+        for (const auto cmd : commands)
+        {
+            const auto it = cmderMap.find(cmd);
+
+            if (it != cmderMap.end())
             {
-                const auto it = cmderMap.find(cmd);
-
-                if(it != cmderMap.end()){
-                    it->second(poseHandler);
-                }
+                it->second(poseHandler);
+            }
             }
 
             /*std::unique_ptr<ICommand> cmder = nullptr;
