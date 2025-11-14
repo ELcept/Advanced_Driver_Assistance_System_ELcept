@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PoseHandler.hpp"
+#include "ActionGroup.hpp"
 
 #include <functional>
 
@@ -39,7 +40,7 @@ namespace adas{
         };*/
 
         //version with operator()
-        void operator()(PoseHandler &poseHandler) const noexcept
+        /*void operator()(PoseHandler &poseHandler) const noexcept
         {
             if (poseHandler.IsFast())
             {
@@ -60,6 +61,20 @@ namespace adas{
             }
 
             
+        }*/
+
+        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup actionGroup;
+
+            const auto action = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;   
+
+            if(poseHandler.IsFast()){
+                actionGroup.PushAction(action);
+            }
+
+            actionGroup.PushAction(action);
+
+            return actionGroup;
         }
 
 
@@ -78,7 +93,7 @@ namespace adas{
             poseHandler.TurnLeft();
         };*/
 
-        void operator()(PoseHandler &poseHandler) const noexcept
+        /*void operator()(PoseHandler &poseHandler) const noexcept
         {
             if (poseHandler.IsFast())
             {
@@ -104,6 +119,22 @@ namespace adas{
                     poseHandler.TurnLeft();
                 }
             }
+        }*/
+
+
+        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup actionGroup;
+
+            const auto turnAction = poseHandler.IsReverse() ? ActionType::TURN_RIGHT_ACTION : ActionType::TURN_LEFT_ACTION;
+            const auto moveAction = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;
+
+            if(poseHandler.IsFast()){
+                actionGroup.PushAction(moveAction);
+            }
+
+            actionGroup.PushAction(turnAction);
+
+            return actionGroup;
         }
     };
 
@@ -121,7 +152,7 @@ namespace adas{
         };*/
 
 
-        void operator()(PoseHandler &poseHandler) const noexcept
+        /*void operator()(PoseHandler &poseHandler) const noexcept
         {
             if(poseHandler.IsFast()){
                 if(poseHandler.IsReverse()){
@@ -146,6 +177,22 @@ namespace adas{
 
             
             
+        }*/
+
+
+        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup actionGroup;
+
+            const auto turnAction = poseHandler.IsReverse() ? ActionType::TURN_LEFT_ACTION : ActionType::TURN_RIGHT_ACTION;
+            const auto moveAction = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;
+
+            if(poseHandler.IsFast()){
+                actionGroup.PushAction(moveAction);
+            }
+
+            actionGroup.PushAction(turnAction);
+
+            return actionGroup;
         }
     };
 
@@ -159,9 +206,17 @@ namespace adas{
             poseHandler.Fast();
         };*/
 
-        void operator()(PoseHandler &poseHandler) const noexcept
+        /*void operator()(PoseHandler &poseHandler) const noexcept
         {
             poseHandler.Fast();
+        }*/
+
+        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup actionGroup;
+
+            actionGroup.PushAction(ActionType::BE_FASRT_ACTION);
+
+            return actionGroup;
         }
     };
 
@@ -169,9 +224,18 @@ namespace adas{
     {
     public:
 
-        void operator()(PoseHandler &poseHandler) const noexcept
+        /*void operator()(PoseHandler &poseHandler) const noexcept
         {
             poseHandler.Reverse();
+        }*/
+
+
+        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup actionGroup;
+
+            actionGroup.PushAction(ActionType::BE_REVERSE_ACTION);
+
+            return actionGroup;
         }
     };
 }

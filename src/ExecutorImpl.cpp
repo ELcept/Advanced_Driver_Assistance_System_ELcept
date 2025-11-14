@@ -30,8 +30,8 @@ namespace adas
         std::for_each(
             cmders.begin(),
             cmders.end(),
-            [this](const std::function<void(PoseHandler& poseHandler)>& cmder) noexcept{
-                cmder(poseHandler);
+            [this](const Cmder& cmder) noexcept{
+                cmder(poseHandler).DoOperate(poseHandler);
             }
         );
 
