@@ -1,7 +1,7 @@
 #pragma once
 
-#include "PoseHandler.hpp"
-#include "ActionGroup.hpp"
+#include "..\src\core\PoseHandler.hpp"
+#include "..\src\cmder\ActionGroup.hpp"
 
 #include <functional>
 

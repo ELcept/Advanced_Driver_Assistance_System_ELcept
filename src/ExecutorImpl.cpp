@@ -3,8 +3,8 @@
 //#include <memory>
 //#include <unordered_map>
 //#include "Command.hpp"
-#include "CmderFactory.hpp"
-#include "Singleton.hpp"
+#include "../src/cmder/CmderFactory.hpp"
+#include "../src/core/Singleton.hpp"
 #include <algorithm>
 
 namespace adas

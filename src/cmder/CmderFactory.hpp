@@ -3,7 +3,7 @@
 #include <list>
 #include <unordered_map>
 
-#include "Command.hpp"
+#include "../src/cmder/Command.hpp"
 
 namespace adas{
 
