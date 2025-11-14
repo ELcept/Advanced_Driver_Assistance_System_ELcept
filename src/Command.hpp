@@ -238,4 +238,33 @@ namespace adas{
             return actionGroup;
         }
     };
+
+
+    class TurnRoundCommand final
+    {
+        public:
+            ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+                if(poseHandler.IsReverse()){
+                    return ActionGroup();
+                }
+                else{
+                    if(poseHandler.IsFast()){
+                        return ActionGroup({
+                            ActionType::FORWARD_1_STEP_ACTION,
+                            ActionType::TURN_LEFT_ACTION,
+                            ActionType::FORWARD_1_STEP_ACTION,
+                            ActionType::TURN_LEFT_ACTION,
+                        });
+                    
+                    }
+                    else{
+                        return ActionGroup({
+                            ActionType::TURN_LEFT_ACTION,
+                            ActionType::FORWARD_1_STEP_ACTION,
+                            ActionType::TURN_LEFT_ACTION,
+                        });
+                    }
+                }
+            }
+    };
 }
