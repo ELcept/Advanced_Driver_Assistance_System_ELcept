@@ -3,6 +3,8 @@
 #include "Executor.hpp"
 #include "../src/core/PoseHandler.hpp"
 #include <string>
+#include <memory>   
+#include "../src/cmder/CmderOrchestrator.hpp"
 
 namespace adas
 {
@@ -10,7 +12,7 @@ namespace adas
     class ExecutorImpl final : public Executor
     {
     public:
-        explicit ExecutorImpl(const Pose &pose) noexcept;
+        explicit ExecutorImpl(const Pose &pose, CmderOrchestrator* orchestrator) noexcept;
 
         ~ExecutorImpl() noexcept = default;
 
@@ -18,13 +20,14 @@ namespace adas
 
         ExecutorImpl &operator=(const ExecutorImpl &) = delete;
 
-    public: // 查询当前汽车姿态
+    public: 
         Pose Query(void) const noexcept override;
 
         void Execute(const std::string &commands) noexcept override;
 
     private:
         PoseHandler poseHandler;
+        std::unique_ptr<CmderOrchestrator> orchestrator;
     };
         
 }

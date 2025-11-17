@@ -23,7 +23,7 @@ namespace adas{
             // when
             executor->Execute("M"); 
             // then
-            const Pose target{2, 0, 'N'};
+            const Pose target{2, 0, 'E'};
             ASSERT_EQ(target, executor->Query());
         }
 
@@ -32,7 +32,7 @@ namespace adas{
             // when
             executor->Execute("BM"); 
             // then
-            const Pose target{-2, 0, 'N'};
+            const Pose target{-2, 0, 'E'};
             ASSERT_EQ(target, executor->Query());
         }
 
@@ -41,7 +41,7 @@ namespace adas{
             // when
             executor->Execute("FM"); 
             // then
-            const Pose target{4, 0, 'N'};
+            const Pose target{4, 0, 'E'};
             ASSERT_EQ(target, executor->Query());
         }
 
@@ -50,7 +50,7 @@ namespace adas{
             // when
             executor->Execute("FBM"); 
             // then
-            const Pose target{-4, 0, 'N'};
+            const Pose target{-4, 0, 'E'};
             ASSERT_EQ(target, executor->Query());
         }
 

@@ -77,6 +77,12 @@ namespace adas{
         actions.push_back(ActionType);
     }
 
+    ActionGroup &ActionGroup::operator+=(const ActionGroup &rhs) noexcept
+    {
+        actions.insert(actions.end(), rhs.actions.begin(), rhs.actions.end());
+        return *this; 
+    }
+
     void ActionGroup::DoOperate(PoseHandler& poseHandler) const noexcept
     {
        static std::vector<std::function<void(PoseHandler& poseHandler)>> actionVec = {

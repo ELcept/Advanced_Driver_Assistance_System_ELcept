@@ -1,7 +1,7 @@
 #pragma once
 
 #include "..\src\core\PoseHandler.hpp"
-#include "..\src\cmder\ActionGroup.hpp"
+#include "CmderOrchestrator.hpp"
 
 #include <functional>
 
@@ -63,18 +63,8 @@ namespace adas{
             
         }*/
 
-        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
-            ActionGroup actionGroup;
-
-            const auto action = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;   
-
-            if(poseHandler.IsFast()){
-                actionGroup.PushAction(action);
-            }
-
-            actionGroup.PushAction(action);
-
-            return actionGroup;
+        ActionGroup operator()(PoseHandler& poseHandler,const CmderOrchestrator& orchestrator) const noexcept{
+            return orchestrator.Move(poseHandler);
         }
 
 
@@ -122,19 +112,8 @@ namespace adas{
         }*/
 
 
-        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
-            ActionGroup actionGroup;
-
-            const auto turnAction = poseHandler.IsReverse() ? ActionType::TURN_RIGHT_ACTION : ActionType::TURN_LEFT_ACTION;
-            const auto moveAction = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;
-
-            if(poseHandler.IsFast()){
-                actionGroup.PushAction(moveAction);
-            }
-
-            actionGroup.PushAction(turnAction);
-
-            return actionGroup;
+        ActionGroup operator()(PoseHandler& poseHandler,const CmderOrchestrator& orchestrator) const noexcept{
+            return orchestrator.TurnLeft(poseHandler);
         }
     };
 
@@ -180,19 +159,8 @@ namespace adas{
         }*/
 
 
-        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
-            ActionGroup actionGroup;
-
-            const auto turnAction = poseHandler.IsReverse() ? ActionType::TURN_LEFT_ACTION : ActionType::TURN_RIGHT_ACTION;
-            const auto moveAction = poseHandler.IsReverse() ? ActionType::BACKWARD_1_STEP_ACTION : ActionType::FORWARD_1_STEP_ACTION;
-
-            if(poseHandler.IsFast()){
-                actionGroup.PushAction(moveAction);
-            }
-
-            actionGroup.PushAction(turnAction);
-
-            return actionGroup;
+        ActionGroup operator()(PoseHandler& poseHandler, const CmderOrchestrator& orchestrator) const noexcept{
+            return orchestrator.TurnRight(poseHandler);
         }
     };
 
@@ -211,7 +179,8 @@ namespace adas{
             poseHandler.Fast();
         }*/
 
-        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+        ActionGroup operator()(PoseHandler &poseHandler, const CmderOrchestrator &orchestrator) const noexcept
+        {
             ActionGroup actionGroup;
 
             actionGroup.PushAction(ActionType::BE_FASRT_ACTION);
@@ -229,8 +198,8 @@ namespace adas{
             poseHandler.Reverse();
         }*/
 
-
-        ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+        ActionGroup operator()(PoseHandler &poseHandler, const CmderOrchestrator &orchestrator) const noexcept
+        {
             ActionGroup actionGroup;
 
             actionGroup.PushAction(ActionType::BE_REVERSE_ACTION);
@@ -243,7 +212,8 @@ namespace adas{
     class TurnRoundCommand final
     {
         public:
-            ActionGroup operator()(PoseHandler& poseHandler) const noexcept{
+            ActionGroup operator()(PoseHandler &poseHandler, const CmderOrchestrator &orchestrator) const noexcept
+            {
                 if(poseHandler.IsReverse()){
                     return ActionGroup();
                 }
